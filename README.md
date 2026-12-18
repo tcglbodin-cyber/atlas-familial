@@ -4,17 +4,23 @@ Explorateur GEDCOM pour ordinateur et smartphone : arbre interactif Topola, cart
 
 Dépôt de référence : [tcglbodin-cyber/atlas-familial](https://github.com/tcglbodin-cyber/atlas-familial). Site : [Atlas familial](https://tcglbodin-cyber.github.io/atlas-familial/).
 
-## Accès général à l’outil — QR public
+## Deux accès par QR code
 
-Scanner ce QR code avec l’appareil photo, ou cliquer dessus :
+### 1. Ouvrir notre arbre familial déjà chargé
 
-[![QR public — découvrir l’outil Atlas familial](assets/qr-app.png)](https://tcglbodin-cyber.github.io/atlas-familial/)
+[![QR familial — ouvrir directement les 358 personnes de notre arbre](assets/qr-arbre-familial.png)](https://tcglbodin-cyber.github.io/atlas-familial/?arbre=c04ea8cb06798f09a36f#cle=V-LsNnucWU8UqsuUEGmAZrK3cWCHolZBKHi8sNjUQ_Y)
 
-Pour partager l’arbre familial préchargé, transmettre le **lien familial complet ou le QR familial fourni séparément par le propriétaire** : ils ouvrent directement l’application avec l’arbre déjà chargé, sur PC ou smartphone. Aucun GEDCOM à fournir et aucune clé à saisir. Le PC du propriétaire peut être éteint.
+**Pour la famille et les proches :** ce QR code et le [lien familial direct](https://tcglbodin-cyber.github.io/atlas-familial/?arbre=c04ea8cb06798f09a36f#cle=V-LsNnucWU8UqsuUEGmAZrK3cWCHolZBKHi8sNjUQ_Y) ouvrent Atlas familial avec notre arbre de **358 personnes déjà préchargé**, sur PC ou smartphone. Aucun GEDCOM à fournir, aucune clé à saisir, aucun compte GitHub nécessaire. Le PC du propriétaire peut être éteint.
 
-Le QR public ci-dessus ouvre seulement l’entrée générale de l’outil. Le QR familial donne accès aux données protégées et reste hors du dépôt public. L’import d’un autre GEDCOM est facultatif et limité à la session ; il ne remplace pas l’arbre préchargé.
+### 2. Ouvrir l’outil pour consulter un autre GEDCOM
 
-L’application fonctionne dans un navigateur sur PC et smartphone ; l’ajout à l’écran d’accueil est décrit ci-dessous.
+[![QR général — ouvrir l’outil Atlas familial](assets/qr-app.png)](https://tcglbodin-cyber.github.io/atlas-familial/)
+
+**Pour utiliser l’outil avec son propre arbre :** ce QR ouvre l’entrée générale d’Atlas familial. Choisir « Ouvrir un GEDCOM » pour consulter son fichier. Lors d’une première visite, ce QR général seul ne déverrouille pas l’arbre familial ; utiliser le premier QR pour l’ouvrir directement. Si l’arbre a déjà été mémorisé sur cet appareil, il peut se rouvrir automatiquement.
+
+Charger un autre GEDCOM reste facultatif et limité à la session : cela ne remplace ni notre arbre préchargé, ni les données des autres visiteurs. L’application fonctionne dans un navigateur ; l’ajout à l’écran d’accueil est décrit ci-dessous.
+
+**Accès à l’arbre familial :** le premier QR et son lien donnent accès à l’arbre. Leur présence dans ce README public permet à toute personne consultant le dépôt de l’ouvrir et de télécharger son GEDCOM.
 
 ## Utiliser l’application
 
@@ -43,8 +49,8 @@ Le choix « Régions d’origine » permet de retrouver la coloration géographi
 
 ## Fichiers et confidentialité
 
-- Le site et le dépôt contiennent seulement la version chiffrée de l’arbre. Aucun GEDCOM personnel en clair ni aucune clé ne doit être publié.
-- Toute personne possédant le lien personnel complet peut ouvrir l’arbre : ce lien constitue l’accès. Il ne faut pas le publier dans un dépôt, un document public ou un service tiers de QR code.
+- Le GEDCOM reste hébergé sous forme chiffrée. Le QR familial et le lien de ce README donnent cependant la clé d’accès à tous les visiteurs du dépôt ; cet arbre est donc consultable publiquement. Aucun GEDCOM en clair n’est ajouté aux fichiers du dépôt.
+- Toute personne possédant le lien familial complet peut ouvrir et télécharger l’arbre. Le chiffrement du fichier ne restreint pas cet accès lorsque le lien et le QR sont publics. Aucun service externe de QR code ne reçoit le lien.
 - L’arbre ouvert peut être mémorisé localement dans le navigateur. Les GEDCOM alternatifs restent limités à la session.
 - Aucun nom, événement, lieu GEDCOM ou fichier n’est envoyé à une API de géocodage. Le rapprochement avec le référentiel national public se fait localement.
 - Le premier chargement télécharge environ 8 Mo de fond géographique public ; il peut ensuite être réutilisé hors ligne.
@@ -82,7 +88,7 @@ npm run build
 node scripts/audit-public.mjs
 ```
 
-L’option `--locations analyse.json` permet de reprendre des rapprochements géographiques locaux. Le script réutilise la clé existante et génère un nonce aléatoire neuf à chaque chiffrement AES-256-GCM. La clé et le lien sont écrits dans `.private/`, exclu de Git ; seul le fichier chiffré et sa configuration sont destinés à la publication. Le fragment `#cle=…` du lien est traité par le navigateur et n’est pas envoyé au serveur HTTP. Conserver une sauvegarde privée du lien.
+L’option `--locations analyse.json` permet de reprendre des rapprochements géographiques locaux. Le script réutilise la clé existante et génère un nonce aléatoire neuf à chaque chiffrement AES-256-GCM. La copie de sauvegarde de la clé et du lien est écrite dans `.private/`, exclu de Git. Le fichier chiffré et sa configuration sont publiés ; le README et le QR familial contiennent également le lien complet lorsque le propriétaire autorise cet accès public. Le fragment `#cle=…` du lien est traité par le navigateur et n’est pas envoyé au serveur HTTP. Conserver une sauvegarde privée du lien.
 
 
 ## Publier sur GitHub Pages
@@ -93,7 +99,7 @@ Le workflow `.github/workflows/pages.yml` construit et publie le dossier `site/`
 
 `npm run qr` régénère le QR public ; `npm run check:qr` le décode et vérifie son adresse exacte. Ce contrôle est aussi exécuté par GitHub Actions. Aucun service externe de QR code n’est utilisé.
 
-Sur l’appareil du propriétaire, `npm run qr -- --personal` crée et vérifie le QR d’accès familial dans `.private/qr-arbre-personnel.png`, à partir du lien déjà enregistré. Ce fichier donne accès à l’arbre : le transmettre uniquement aux personnes choisies et ne jamais le publier sur GitHub.
+Sur l’appareil du propriétaire, `npm run qr -- --personal` crée et vérifie le QR d’accès familial dans `.private/qr-arbre-personnel.png`, à partir du lien déjà enregistré. Ce fichier donne accès à l’arbre. Sur autorisation explicite du propriétaire de rendre cet accès public, la copie publiée dans `assets/qr-arbre-familial.png` correspond au premier QR de ce README.
 
 ## Sources réutilisées
 

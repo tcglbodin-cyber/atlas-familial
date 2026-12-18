@@ -9,7 +9,7 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "46135cc573bd7aab3b97084075e8055b3e86a32e01544f6309ae3a5b46008d7d"
+    "sha256": "d5ea03dc2064edece9e1ecef243cf7ca64059633c188daee3b41e7344c1567e4"
   },
   {
     "path": "assets/arbre-precharge.enc.json",
@@ -36,12 +36,16 @@
     "sha256": "80704713ec3c881cffab26de596f641ccc537bec52165848098cb4e0b982d648"
   },
   {
+    "path": "assets/qr-arbre-familial.png",
+    "sha256": "128e6f2712f549ce6f6519d326f84cdd5972ed8f8dd2fd02f8420311b8697544"
+  },
+  {
     "path": "config/default-tree.json",
     "sha256": "15b0ef9c65af9917c840b5d9bd60383d1cae6046a764b9c82a16caff9c0e4623"
   },
   {
     "path": "DEPLOIEMENT.md",
-    "sha256": "932ead818cd677857fd3bd703431bcffa5267ccb3b38d86dc3efb8e81a47799e"
+    "sha256": "1f9045457a4181e16e0d66de87831bc429aac8f9e6ab804bef4168761111a4de"
   },
   {
     "path": "EVOLUTIONS.md",
@@ -57,7 +61,7 @@
   },
   {
     "path": "README.md",
-    "sha256": "5954c0b8f6ea16467730d91f604011c3be626d5df87d1a7e279ccd40c5f02c5a"
+    "sha256": "9645dd25f56479f4dfd834a5c03b2c30ef516405d0f47c3b58518510167fec0a"
   },
   {
     "path": "scripts/audit-public.mjs",
