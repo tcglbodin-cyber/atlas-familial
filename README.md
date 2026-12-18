@@ -4,13 +4,15 @@ Explorateur GEDCOM pour ordinateur et smartphone : arbre interactif Topola, cart
 
 Dépôt de référence : [tcglbodin-cyber/atlas-familial](https://github.com/tcglbodin-cyber/atlas-familial). Site : [Atlas familial](https://tcglbodin-cyber.github.io/atlas-familial/).
 
-## Accès depuis un smartphone
+## Accès général à l’outil — QR public
 
 Scanner ce QR code avec l’appareil photo, ou cliquer dessus :
 
-[![QR code — ouvrir Atlas familial](assets/qr-app.png)](https://tcglbodin-cyber.github.io/atlas-familial/)
+[![QR public — découvrir l’outil Atlas familial](assets/qr-app.png)](https://tcglbodin-cyber.github.io/atlas-familial/)
 
-Ce QR ouvre l’adresse publique de l’application. Pour consulter l’arbre familial préchargé lors d’une première visite, utiliser le **lien personnel complet transmis séparément**. Le QR public ne contient aucune clé d’accès. Un autre GEDCOM peut être ouvert sans ce lien et reste dans le navigateur du visiteur, pour la session.
+Pour partager l’arbre familial préchargé, transmettre le **lien familial complet ou le QR familial fourni séparément par le propriétaire** : ils ouvrent directement l’application avec l’arbre déjà chargé, sur PC ou smartphone. Aucun GEDCOM à fournir et aucune clé à saisir. Le PC du propriétaire peut être éteint.
+
+Le QR public ci-dessus ouvre seulement l’entrée générale de l’outil. Le QR familial donne accès aux données protégées et reste hors du dépôt public. L’import d’un autre GEDCOM est facultatif et limité à la session ; il ne remplace pas l’arbre préchargé.
 
 L’application fonctionne dans un navigateur sur PC et smartphone ; l’ajout à l’écran d’accueil est décrit ci-dessous.
 

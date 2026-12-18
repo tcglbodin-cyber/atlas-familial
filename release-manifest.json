@@ -9,7 +9,7 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "11d5f5bea3118448e47fbd6d933918fab21767fa6b51409815c14ff797593bc1"
+    "sha256": "46135cc573bd7aab3b97084075e8055b3e86a32e01544f6309ae3a5b46008d7d"
   },
   {
     "path": "assets/arbre-precharge.enc.json",
@@ -57,7 +57,7 @@
   },
   {
     "path": "README.md",
-    "sha256": "7403beece91cde895d01f02e50be1da0dc12b8c73f79ce661f3aed04f2ed695a"
+    "sha256": "5954c0b8f6ea16467730d91f604011c3be626d5df87d1a7e279ccd40c5f02c5a"
   },
   {
     "path": "scripts/audit-public.mjs",

@@ -12,4 +12,6 @@ Le README doit afficher un QR code vers l’adresse publique du site, sans clé.
 
 L’application doit ouvrir l’arbre préchargé par défaut avec ce lien sur PC et smartphone, sans dépendre d’un serveur sur le PC. « Ouvrir un GEDCOM » reste disponible pour la session ; « Mon arbre » retrouve l’arbre préchargé. Les autres fichiers ne doivent pas remplacer durablement cet arbre par défaut.
 
+Pour les proches, fournir uniquement le lien familial complet et le QR personnel qui l’encode : ouverture directe de l’arbre préchargé, sans GEDCOM ni saisie de clé. Le QR public de découverte affiché sur GitHub ne doit pas être présenté comme le QR familial à partager. La protection choisie reste applicable.
+
 Les quatre repères demandés sont Bodin bleu ●, Gallais ambre ◆, Danlos corail ■, Neige violet ▲. Un rattachement peut être multiple. Les branches désignent des liens d’ascendance documentés et non un classement fondé uniquement sur le patronyme.
