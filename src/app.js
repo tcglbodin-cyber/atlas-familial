@@ -29,7 +29,8 @@ if (bundled.geographyAsset) {
   Object.assign(bundled, reference);
 }
 const resolvePlace = createPlaceResolver(bundled.communes || []);
-const storageKey = (bundled.public ? 'atlas-public-v3:' : 'atlas-personal-v3:') + new URL('.',location.href).pathname;
+const storageBase = (bundled.public ? 'atlas-public-v3:' : 'atlas-personal-v3:') + new URL('.',location.href).pathname;
+const storageKey = storageBase + (bundled.defaultTree ? ':'+bundled.defaultTree.id : '');
 let saved;
 try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { saved = null; }
 if(preloadedResult?.temporary)saved=null;
@@ -493,7 +494,7 @@ $('#set-reference').onclick = async () => {
 };
 $('#refresh-app').onclick = () => location.reload();
 $('#restore-default').onclick = () => {localStorage.removeItem(storageKey);location.reload();};
-$('#lock-default').onclick = async () => {await forgetLocalFile(preloadedResult.cacheKey);await forgetLocalFile(storageKey);localStorage.removeItem(storageKey);const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);location.reload();};
+$('#lock-default').onclick = async () => {await forgetLocalFile(preloadedResult.cacheKey);await forgetLocalFile(storageKey);if(storageKey!==storageBase)await forgetLocalFile(storageBase);localStorage.removeItem(storageKey);const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);location.reload();};
 $('#forget-file').onclick = async () => { await forgetLocalFile(storageKey); localStorage.removeItem(storageKey); location.reload(); };
 const regions = { france: [[41.3, -5.3], [51.2, 9.8]], indre: [[46.7, .9], [47.3, 1.95]], correze: [[45.1, 1.1], [46.05, 2.8]], paris: [[48.4, 1.5], [49.1, 2.65]] };
 document.querySelectorAll('[data-region]').forEach(button => button.onclick = () => map.fitBounds(regions[button.dataset.region], { padding: [15, 15], animate: false }));
