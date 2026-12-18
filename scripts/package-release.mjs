@@ -14,8 +14,9 @@ async function copyTree(relative){
   }
 }
 for(const directory of ['src','scripts','assets','.github'])await copyTree(directory);
+try {await copyTree('config');}catch(error){if(error.code!=='ENOENT')throw error;}
 await mkdir(path.join(destination,'test'),{recursive:true});
-await copyFile(path.join(root,'test/ancestry.test.mjs'),path.join(destination,'test/ancestry.test.mjs'));
+for(const name of (await readdir(path.join(root,'test'))).filter(name=>name.endsWith('.test.mjs')&&name!=='genealogy.test.mjs'))await copyFile(path.join(root,'test',name),path.join(destination,'test',name));
 for(const name of ['package-lock.json','.gitignore','AGENTS.md','DEPLOIEMENT.md','EVOLUTIONS.md','THIRD-PARTY-NOTICES.txt'])await copyFile(path.join(root,name),path.join(destination,name));
 const readme=await readFile(path.join(root,'README.public.md'),'utf8').catch(()=>readFile(path.join(root,'README.md'),'utf8'));
 await writeFile(path.join(destination,'README.md'),readme);

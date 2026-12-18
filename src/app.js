@@ -13,10 +13,13 @@ import { MapLabels } from './map-labels.js';
 import { AncestryPlayer } from './ancestry-player.js';
 import { readLocalFile, storeLocalFile, forgetLocalFile } from './local-file.js';
 import { branchStyle, createFamilyIndex, familySymbols } from './families.js';
+import {openPreloadedTree} from './preloaded-tree.js';
 
 async function main() {
 const $ = s => document.querySelector(s);
 const bundled = JSON.parse($('#bundled-data').textContent);
+const preloadedResult = bundled.defaultTree ? await openPreloadedTree(bundled.defaultTree) : null;
+if(preloadedResult)Object.assign(bundled,preloadedResult.payload);
 if (bundled.geographyAsset) {
   $('#file-info').textContent = 'Chargement du fond géographique public…';
   const response = await fetch(bundled.geographyAsset);
@@ -29,11 +32,12 @@ const resolvePlace = createPlaceResolver(bundled.communes || []);
 const storageKey = (bundled.public ? 'atlas-public-v3:' : 'atlas-personal-v3:') + new URL('.',location.href).pathname;
 let saved;
 try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { saved = null; }
-const stored = await readLocalFile(storageKey);
+if(preloadedResult?.temporary)saved=null;
+const stored = bundled.preloaded ? null : await readLocalFile(storageKey);
 let filename = stored?.filename || bundled.filename;
 let originalBytes = stored?.bytes || new TextEncoder().encode(bundled.source);
 let data = loadGenealogy(stored ? decodeGedcom(stored.bytes) : bundled.source, bundled.locations, { resolvePlace, rootId: stored?.rootId || saved?.reference || bundled.rootId });
-let isBundled = !stored;
+let isBundled = !stored && !preloadedResult?.temporary;
 const state = { reference: data.defaultPerson, person: data.defaultPerson, branch: 'all', from: 1500, to: 2030, slots: ['tree', 'map', 'time'], generations: '3' };
 try {
   if (saved && data.people.has(saved.person)) state.person = saved.person;
@@ -65,6 +69,7 @@ const ancestryPlayer = new AncestryPlayer(map, { color: css, onFrame: onAncestry
 map.attributionControl.addAttribution('Contours Natural Earth · IGN/INSEE');
 
 function save() {
+  if(bundled.preloaded && !isBundled)return;
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Still usable without storage. */ }
 }
 function message(text, error = false) {
@@ -132,6 +137,10 @@ function updateHeader() {
   $('#filters button[type="submit"]').disabled = mapMode === 'ancestry';
   document.querySelectorAll('[data-century]').forEach(button => button.disabled = mapMode === 'ancestry');
   $('#forget-file').hidden = isBundled;
+  $('#restore-default').hidden = !bundled.preloaded;
+  $('#lock-default').hidden = !bundled.defaultTree;
+  $('#protected-tree-about').hidden = !bundled.defaultTree;
+  $('#forget-file').textContent = bundled.preloaded ? 'Fermer le GEDCOM temporaire et retrouver mon arbre' : 'Oublier le fichier conservé sur cet appareil';
 }
 
 function createTree() {
@@ -479,10 +488,12 @@ $('#set-reference').onclick = async () => {
   if(mapMode==='ancestry') setMapMode('events');
   data.defaultPerson = state.reference = state.person; data.branches = grandparentBranches(data.graph,data.people,state.person); state.branch='all';
   layout=null; initializeBranches(); createTree(); render({center:true,focusBirth:true});
-  try { await storeLocalFile({filename,bytes:originalBytes,rootId:state.reference},storageKey); isBundled=false; updateHeader(); } catch { /* Preferences still work for this session. */ }
+  if(!bundled.preloaded)try { await storeLocalFile({filename,bytes:originalBytes,rootId:state.reference},storageKey); isBundled=false; updateHeader(); } catch { /* Preferences still work for this session. */ }
   message(`Les branches sont calculées depuis les grands-parents de ${fullName(data.people.get(state.person))}.`);
 };
 $('#refresh-app').onclick = () => location.reload();
+$('#restore-default').onclick = () => {localStorage.removeItem(storageKey);location.reload();};
+$('#lock-default').onclick = async () => {await forgetLocalFile(preloadedResult.cacheKey);await forgetLocalFile(storageKey);localStorage.removeItem(storageKey);const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);location.reload();};
 $('#forget-file').onclick = async () => { await forgetLocalFile(storageKey); localStorage.removeItem(storageKey); location.reload(); };
 const regions = { france: [[41.3, -5.3], [51.2, 9.8]], indre: [[46.7, .9], [47.3, 1.95]], correze: [[45.1, 1.1], [46.05, 2.8]], paris: [[48.4, 1.5], [49.1, 2.65]] };
 document.querySelectorAll('[data-region]').forEach(button => button.onclick = () => map.fitBounds(regions[button.dataset.region], { padding: [15, 15], animate: false }));
@@ -506,8 +517,8 @@ $('#file-input').onchange = async e => {
     state.reference = state.person = data.defaultPerson; state.branch = 'all'; state.from = 1500; state.to = 2030;
     layout = null; initializeBranches(); createTree(); render({ center: true, focusBirth: true });
     let remembered = false;
-    try { await storeLocalFile({filename,bytes,rootId:state.reference},storageKey); remembered = true; } catch { /* Session-only fallback. */ }
-    message(`${data.people.size} personnes chargées localement.${data.reclassified ? ` ${data.reclassified} professions reclassées pour l’affichage.` : ''} ${remembered?'Fichier conservé sur cet appareil.':'Fichier chargé pour cette session seulement.'} Choisissez votre personne de référence, puis « Définir comme référence familiale ».`);
+    if(!bundled.preloaded)try { await storeLocalFile({filename,bytes,rootId:state.reference},storageKey); remembered = true; } catch { /* Session-only fallback. */ }
+    message(`${data.people.size} personnes chargées localement.${data.reclassified ? ` ${data.reclassified} professions reclassées pour l’affichage.` : ''} ${remembered?'Fichier conservé sur cet appareil.':'Fichier chargé pour cette session seulement.'} ${bundled.preloaded?'« Mon arbre » retrouve votre généalogie préchargée.':'Choisissez votre personne de référence, puis « Définir comme référence familiale ».'}`);
   } catch (error) { message(`Impossible d’ouvrir ce fichier : ${error.message}`, true); }
   e.target.value = '';
 };
@@ -542,13 +553,15 @@ new ResizeObserver(drawTimeline).observe($('.time-body'));
 new ResizeObserver(() => map.invalidateSize({ pan: true, animate: false })).observe($('.map-body'));
 new ResizeObserver(centerTree).observe($('.tree-body'));
 initializeBranches(); updateScope(); createTree(); updatePanels(); render({ center: true, focusBirth: true });
+$('#atlas-workspace').hidden=false;
 const entry = new URLSearchParams(location.search);
 if(entry.get('animation')==='origines') { if(entry.get('reference')==='1') {state.branch='all';selectPerson(data.defaultPerson);} setMapMode('ancestry'); }
-if(bundled.public && isBundled) message('Exemple entièrement fictif. Ouvrez votre GEDCOM pour explorer vos propres données, conservées sur cet appareil.');
+if(bundled.defaultTree && isBundled)message('Votre arbre est préchargé. « Mon arbre » revient à la version initiale ; vous pouvez consulter un autre GEDCOM pour cette session.');
+else if(bundled.public && isBundled) message('Exemple entièrement fictif. Ouvrez votre GEDCOM pour explorer vos propres données, conservées sur cet appareil.');
 else if(stored) message('Votre fichier a été retrouvé sur cet appareil. Aucune donnée GEDCOM n’est envoyée au serveur.');
 let deferredInstall;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstall=event;$('#install-app').hidden=false;});
 $('#install-app').onclick=async()=>{if(deferredInstall){await deferredInstall.prompt();deferredInstall=null;$('#install-app').hidden=true;}};
 if(bundled.public && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
-main().catch(error=>{const box=document.getElementById('message');box.hidden=false;box.classList.add('error');box.textContent=`L’application ne peut pas démarrer : ${error.message}`;});
+main().catch(error=>{document.getElementById('atlas-workspace').hidden=false;document.getElementById('preload-gate').hidden=true;const box=document.getElementById('message');box.hidden=false;box.classList.add('error');box.textContent=`L’application ne peut pas démarrer : ${error.message}`;});

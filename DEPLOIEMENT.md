@@ -1,31 +1,27 @@
-# Publication sur le compte GitHub
+# Publication de l’arbre préchargé protégé
 
-Le dépôt créé pour ce projet est **https://github.com/tcglbodin-cyber/atlas-familial**. Son nom doit être réutilisé pour la suite du projet, sans le redemander.
+Dépôt : https://github.com/tcglbodin-cyber/atlas-familial
 
-Le projet publiable est distribué séparément dans `atlas-familial-github-v0.4.0.zip`. Son contenu ne comprend aucun export personnel et il démarre avec une démonstration fictive.
+Site : https://tcglbodin-cyber.github.io/atlas-familial/
 
-## Dépôt et site
+L’utilisateur a choisi un lien personnel protégé pour ouvrir directement son arbre sur PC et smartphone. Le dépôt et le site restent publics ; les données familiales sont chiffrées.
 
-1. Utiliser le dépôt `tcglbodin-cyber/atlas-familial`, déjà créé.
-2. Extraire l’archive publiable et déposer son contenu à la racine du dépôt. Le dossier `.github/workflows/` doit être inclus.
-3. Dans les réglages du dépôt : **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. Dans **Actions**, lancer le workflow **Publier Atlas familial**, ou pousser un changement sur la branche `main`.
-5. Attendre la réussite du déploiement. L’adresse réellement attribuée est indiquée par GitHub Pages et par le workflow.
+## Éléments à publier
 
-L’adresse du site est `https://tcglbodin-cyber.github.io/atlas-familial/`. Elle devient utilisable après la réussite du workflow de déploiement. La source GitHub Pages a été réglée sur GitHub Actions.
+Les sources, le référentiel national public, les icônes, le fichier chiffré `assets/arbre-precharge.enc.json` et sa configuration `config/default-tree.json`. Le workflow construit `site/`, lance les tests et contrôle que le GEDCOM n’est pas publié en clair.
 
-## Ce qui peut être publié
+## Éléments privés
 
-Publier le contenu de l’archive GitHub fournie : sources, dépendances déclarées, icônes, référentiel géographique national public et démonstration fictive. Le workflow utilise uniquement `npm run build:public` et contrôle le contenu avant publication.
+Ne jamais publier `.private/`, les fichiers GEDCOM personnels en clair, un HTML personnel déchiffré, ni le lien complet contenant la clé. Le lien est conservé dans `.private/LIEN-PERSONNEL.txt` et `.private/default-access.json`. Il ne doit pas être copié dans un ticket, une PR, le README ou un outil tiers de QR code.
 
-Les répertoires `dist/` et `.private/` du projet de travail sont exclus du dépôt. Ne pas utiliser la version personnelle préchargée comme fichier de déploiement public. Le site public permet d’importer son GEDCOM localement sur chaque appareil.
+## Publication
 
-## Vérification après publication
+1. Vérifier `npm test`, `npm run build` et `node scripts/audit-public.mjs`.
+2. Vérifier les fichiers Git sélectionnés : aucune clé ni aucun GEDCOM en clair.
+3. Pousser sur la branche main du dépôt existant. La source GitHub Pages reste GitHub Actions.
+4. Attendre la réussite de la construction et du déploiement.
+5. Ouvrir le lien personnel complet pour vérifier l’arbre, les quatre branches et l’animation.
 
-- Le bandeau doit afficher `v0.4.0`.
-- La page initiale doit annoncer `exemple-fictif.ged · 23 personnes · 11 familles`.
-- Choisir « Origines animées » puis « Lire » doit animer les 22 origines fictives.
-- Ouvrir la même adresse HTTPS sur le smartphone, puis importer le fichier sur cet appareil.
-- Vérifier l’ajout à l’écran d’accueil et un rechargement hors ligne après le premier chargement complet.
+Sans lien personnel et sans copie locale déjà ouverte, la page demande l’accès et n’affiche aucune personne. « Mon arbre » retrouve le jeu préchargé après la consultation d’un autre GEDCOM. « Verrouiller » efface la copie locale du navigateur ; cela ne révoque pas le lien personnel.
 
-Documentation : [workflows GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [installation d’une application web](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
+L’affichage étroit peut être vérifié dans un navigateur de bureau. Un essai sur un smartphone physique et l’installation à l’écran d’accueil doivent être confirmés sur l’appareil concerné.

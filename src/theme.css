@@ -25,6 +25,13 @@
   --shadow: light-dark(#2535620b, #00000024);
   font-family: "Segoe UI", system-ui, sans-serif;
 }
+.preload-gate { max-width:620px; margin:40px auto; padding:27px; border:1px solid var(--line); border-radius:17px; background:var(--paper); box-shadow:0 10px 35px var(--shadow); }
+.preload-gate h2 { margin:10px 0; color:var(--primary); }
+.preload-gate p { margin:12px 0; line-height:1.55; }
+#preload-form { margin:20px 0; }
+#preload-form label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; }
+#preload-link { display:block; width:100%; min-width:0; margin-bottom:10px; }
+@media(max-width:760px){.preload-gate{margin:20px 12px;padding:20px;}}
 body {
   background: radial-gradient(ellipse at 2% 25%, color-mix(in srgb, var(--birth) 7%, transparent), transparent 60%), radial-gradient(ellipse at 98% 75%, color-mix(in srgb, var(--death) 6%, transparent), transparent 55%), var(--canvas);
 }

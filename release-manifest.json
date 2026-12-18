@@ -9,7 +9,11 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "c2fc6c54b638a08b8a81128ecf25092862dc6e7a822b893299a5315a9ad469b3"
+    "sha256": "0eea8982eb8cc2f2ac99b21dd89f94a78cb471813bf899cf571e8b533f2c2ac4"
+  },
+  {
+    "path": "assets/arbre-precharge.enc.json",
+    "sha256": "c04ea8cb06798f09a36fb72b7280daf5f3aec57d7b621c20b0759cb954d612ec"
   },
   {
     "path": "assets/geography.json.gz",
@@ -28,8 +32,12 @@
     "sha256": "2e638c9894360bff1695aad9f171c3274ed099c1e92f160a8d8bb8e9ffb63a15"
   },
   {
+    "path": "config/default-tree.json",
+    "sha256": "15b0ef9c65af9917c840b5d9bd60383d1cae6046a764b9c82a16caff9c0e4623"
+  },
+  {
     "path": "DEPLOIEMENT.md",
-    "sha256": "9bbc32f4eaa2c43cef96fb1965d152be9687dd0722ede75304ae0d6eb1cef313"
+    "sha256": "932ead818cd677857fd3bd703431bcffa5267ccb3b38d86dc3efb8e81a47799e"
   },
   {
     "path": "EVOLUTIONS.md",
@@ -37,23 +45,23 @@
   },
   {
     "path": "package-lock.json",
-    "sha256": "9d41a0a683e5bbc47b0707ef6f121b4e5f220f2579eee0db2d87ab8a9a12acba"
+    "sha256": "0534629b66bd54c010d17f17eb75af9b36e2cace780ca793500db533838e8d5c"
   },
   {
     "path": "package.json",
-    "sha256": "99758718c53936011210425099ed7af3d0dd7445913b5c5f381c6c1a6a5e50d8"
+    "sha256": "36f0b99358f045e5cc35ebf885ac7eabb0ebf89a9b205102c5a2c9004ee30748"
   },
   {
     "path": "README.md",
-    "sha256": "f08937332e41a486f08099a94c92652cb2995200c581244c42a143ef4037fc6e"
+    "sha256": "3362a39862611746c4299d82784c5e6502fc2f310890042c44fbd820ffe7b336"
   },
   {
     "path": "scripts/audit-public.mjs",
-    "sha256": "cfaddf33c6a3bb50d2bf962498d2259343a13303090ed30f99ef54e0097218c3"
+    "sha256": "d56b5840f3e74a4ebd042b476b0a1cae475d824cb7001806cea1ed9fdf839b43"
   },
   {
     "path": "scripts/build.mjs",
-    "sha256": "dbdce67a0bde2625c72948ae358cc109b9f04394b983fbdcd4772b8d644413d1"
+    "sha256": "af2e829342783221e196453935a67211370b4315abe849ad4437576fe62da6f4"
   },
   {
     "path": "scripts/fetch-contours.py",
@@ -65,11 +73,15 @@
   },
   {
     "path": "scripts/package-release.mjs",
-    "sha256": "2ef1bcdbdfd7962e551eaa6facd71a0019ffa054f53bf9c89b49e1f72417be5e"
+    "sha256": "49ba8342713b6bddae58df7c99b95b1512c563eec6568113554816784de032fe"
   },
   {
     "path": "scripts/prepare-public-geography.mjs",
     "sha256": "52ab1efc62532447120a8826a55bd7bedcd0d543db0834713bc17b2a2f3f4ccb"
+  },
+  {
+    "path": "scripts/protect-tree.mjs",
+    "sha256": "f207a23481b659f5d66b424860bf25b40dba1ab2a2ebe61da14a39d445f81a83"
   },
   {
     "path": "scripts/serve.mjs",
@@ -85,7 +97,7 @@
   },
   {
     "path": "src/app.js",
-    "sha256": "ff4c454b4c95f7cc938172fccd37f0d5fc736a240abed7bdec59b2dc7eb6e903"
+    "sha256": "da03ede777bf4d20b5fffd0041cec2a248f4fbe9abcdceabc4f69271080029bd"
   },
   {
     "path": "src/data.js",
@@ -105,7 +117,7 @@
   },
   {
     "path": "src/index.html",
-    "sha256": "68d2262c99b6b58c0dc353ba18e8fb2b28a39a71951caad1430a6c146ffb5722"
+    "sha256": "393024fafea3d5ca2e5e36dd57e37e603437937a1a655c77123e16a65c18c263"
   },
   {
     "path": "src/local-file.js",
@@ -114,6 +126,10 @@
   {
     "path": "src/map-labels.js",
     "sha256": "20936f3f13504c5211a0ca991e40226116c6693728e1979e3dbc8e9fecb4bddc"
+  },
+  {
+    "path": "src/preloaded-tree.js",
+    "sha256": "142406a31de1b71f80bee53aacca07c7b36e186861db330aa30c14413b097019"
   },
   {
     "path": "src/presentation.js",
@@ -125,15 +141,23 @@
   },
   {
     "path": "src/sw.js",
-    "sha256": "8cb2f24d49347b406b5db5c788a621c3b7c6e19d4d4ec97ac510dc0be53438ad"
+    "sha256": "17f686a6fe831326b4eb1bb42df08b1d3f7855080774556cbc4f975117ed3d32"
   },
   {
     "path": "src/theme.css",
-    "sha256": "e477184212b3f3c36ef96668f6612c086fff4ad765e96c6f8914914aad8728a9"
+    "sha256": "c0c89fb3dbb99ed1b8628ebaf82f99bdb6161464f241aaf0445bab00abd09a32"
+  },
+  {
+    "path": "src/tree-crypto.js",
+    "sha256": "40ecb66862a5face6f1b8a789d433f92b2d9cd374a36fe7af7bd8593d73bfd65"
   },
   {
     "path": "test/ancestry.test.mjs",
     "sha256": "ee513a37fc2206592e93ff0dd7449ddfa0cae1d8ad41832f7d2eb5378530f607"
+  },
+  {
+    "path": "test/preload.test.mjs",
+    "sha256": "dc309de4bb6e7e75395c5e11177d8b5bca2c472a0f4047a660a5c7c251353e52"
   },
   {
     "path": "THIRD-PARTY-NOTICES.txt",

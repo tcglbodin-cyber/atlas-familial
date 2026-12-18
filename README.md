@@ -1,12 +1,14 @@
 # Atlas familial
 
-Explorateur GEDCOM pour ordinateur et smartphone : arbre interactif Topola, carte Leaflet, chronologie et animation des origines par filiation. Version 0.4.0.
+Explorateur GEDCOM pour ordinateur et smartphone : arbre interactif Topola, carte Leaflet, chronologie et animation des origines par filiation. Version 0.5.0.
 
 Dépôt de référence : [tcglbodin-cyber/atlas-familial](https://github.com/tcglbodin-cyber/atlas-familial). Site : [Atlas familial](https://tcglbodin-cyber.github.io/atlas-familial/).
 
 ## Utiliser l’application
 
-Le site démarre avec un **exemple entièrement fictif** de 23 personnes. Ouvrir un fichier `.ged` avec « Ouvrir un GEDCOM », choisir sa personne, puis « Définir comme référence familiale » pour obtenir les branches de ses grands-parents.
+L’application est livrée avec un **arbre familial préchargé et chiffré**. Le lien personnel ouvre directement cet arbre sur PC ou smartphone, sans importer de fichier et sans laisser le PC allumé. L’adresse publique seule demande le lien personnel lors de la première visite. Après ouverture, le navigateur peut conserver l’arbre sur cet appareil.
+
+« Mon arbre » retrouve toujours l’arbre préchargé. « Ouvrir un GEDCOM » permet de consulter un autre fichier pour la session ; il ne remplace pas durablement l’arbre initial. « Verrouiller » efface la copie locale de l’arbre et retire la clé de l’adresse courante. Le lien personnel reste valide et doit être conservé à part.
 
 Les personnes, professions, événements et notes restent consultables. Un double clic sur une personne de l’arbre ouvre sa fiche. Choisir la vue principale échange les trois panneaux. Le lieu de naissance sélectionné est coloré et nommé sur la carte, même hors de la période choisie. Les autres noms de communes apparaissent selon l’espace disponible ; le bouton « Lieux » en donne la liste complète.
 
@@ -29,11 +31,12 @@ Le choix « Régions d’origine » permet de retrouver la coloration géographi
 
 ## Fichiers et confidentialité
 
-- Aucun GEDCOM personnel n’est inclus dans le site publié ou le projet distribué.
-- Le fichier importé est lu et conservé dans le navigateur de l’appareil, avec une commande pour l’oublier.
+- Le site et le dépôt contiennent seulement la version chiffrée de l’arbre. Aucun GEDCOM personnel en clair ni aucune clé ne doit être publié.
+- Toute personne possédant le lien personnel complet peut ouvrir l’arbre : ce lien constitue l’accès. Il ne faut pas le publier dans un dépôt, un document public ou un service tiers de QR code.
+- L’arbre ouvert peut être mémorisé localement dans le navigateur. Les GEDCOM alternatifs restent limités à la session.
 - Aucun nom, événement, lieu GEDCOM ou fichier n’est envoyé à une API de géocodage. Le rapprochement avec le référentiel national public se fait localement.
 - Le premier chargement télécharge environ 8 Mo de fond géographique public ; il peut ensuite être réutilisé hors ligne.
-- Pour retrouver son arbre sur un autre appareil, importer son GEDCOM sur cet appareil. Il n’y a pas de synchronisation entre appareils.
+- Le même lien personnel retrouve l’arbre préchargé sur chaque appareil. Les modifications d’un fichier local ne sont pas automatiquement synchronisées.
 - Un navigateur récent est nécessaire. L’import conserve le fichier d’origine téléchargeable ; l’application sert à consulter, sans modifier l’arbre chez son fournisseur.
 
 ## PC et smartphone
@@ -55,11 +58,24 @@ npm start
 
 Le serveur de la distribution publique sert `site/`. Dans le projet de travail comportant une version personnelle, utiliser `node scripts/serve.mjs --public` pour servir la version publiable.
 
-La construction publique ne dépend d’aucun GEDCOM privé. `assets/geography.json.gz` contient un référentiel national public. Les tests de la distribution utilisent uniquement la démo fictive et ce fond géographique.
+La construction publique utilise `config/default-tree.json` et `assets/arbre-precharge.enc.json`, sans avoir besoin du GEDCOM en clair ni de la clé. `assets/geography.json.gz` contient un référentiel national public. Les tests utilisent uniquement des données fictives. Sans configuration d’arbre préchargé, la construction propose une démonstration fictive.
+
+## Préparer ou mettre à jour l’arbre protégé
+
+Le propriétaire prépare le fichier exclusivement sur son appareil :
+
+```sh
+node scripts/protect-tree.mjs --source chemin/vers/arbre.ged --root identifiant-de-reference
+npm run build
+node scripts/audit-public.mjs
+```
+
+L’option `--locations analyse.json` permet de reprendre des rapprochements géographiques locaux. Le script réutilise la clé existante et génère un nonce aléatoire neuf à chaque chiffrement AES-256-GCM. La clé et le lien sont écrits dans `.private/`, exclu de Git ; seul le fichier chiffré et sa configuration sont destinés à la publication. Le fragment `#cle=…` du lien est traité par le navigateur et n’est pas envoyé au serveur HTTP. Conserver une sauvegarde privée du lien.
+
 
 ## Publier sur GitHub Pages
 
-Le workflow `.github/workflows/pages.yml` construit et publie le dossier `site/`, avec contrôle de l’absence de données personnelles. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+Le workflow `.github/workflows/pages.yml` construit et publie le dossier `site/`, avec contrôle de l’absence de GEDCOM en clair et, lors des vérifications locales, de l’absence de clé. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
 ## Sources réutilisées
 
