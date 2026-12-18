@@ -1,7 +1,7 @@
 [
   {
     "path": ".github/workflows/pages.yml",
-    "sha256": "c14d6c251907e28333923d82349a10e1aa91d076c938e13405c7f8f3ab2998d4"
+    "sha256": "f88cf42932e8f3d285dbd2d1c9e9ced7741f422083137dc3050488561c9761e8"
   },
   {
     "path": ".gitignore",
@@ -9,7 +9,7 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "0eea8982eb8cc2f2ac99b21dd89f94a78cb471813bf899cf571e8b533f2c2ac4"
+    "sha256": "11d5f5bea3118448e47fbd6d933918fab21767fa6b51409815c14ff797593bc1"
   },
   {
     "path": "assets/arbre-precharge.enc.json",
@@ -32,6 +32,10 @@
     "sha256": "2e638c9894360bff1695aad9f171c3274ed099c1e92f160a8d8bb8e9ffb63a15"
   },
   {
+    "path": "assets/qr-app.png",
+    "sha256": "80704713ec3c881cffab26de596f641ccc537bec52165848098cb4e0b982d648"
+  },
+  {
     "path": "config/default-tree.json",
     "sha256": "15b0ef9c65af9917c840b5d9bd60383d1cae6046a764b9c82a16caff9c0e4623"
   },
@@ -45,15 +49,15 @@
   },
   {
     "path": "package-lock.json",
-    "sha256": "0534629b66bd54c010d17f17eb75af9b36e2cace780ca793500db533838e8d5c"
+    "sha256": "22e745ced44eae58f71da678cbee92d8f47604cbc2522ba6a03b1e8f989a1c44"
   },
   {
     "path": "package.json",
-    "sha256": "36f0b99358f045e5cc35ebf885ac7eabb0ebf89a9b205102c5a2c9004ee30748"
+    "sha256": "a232955c6552db7dda3241a64e80edb3d9d291d808d050d9f1b7e65e94bef1df"
   },
   {
     "path": "README.md",
-    "sha256": "3362a39862611746c4299d82784c5e6502fc2f310890042c44fbd820ffe7b336"
+    "sha256": "7403beece91cde895d01f02e50be1da0dc12b8c73f79ce661f3aed04f2ed695a"
   },
   {
     "path": "scripts/audit-public.mjs",
@@ -82,6 +86,10 @@
   {
     "path": "scripts/protect-tree.mjs",
     "sha256": "f207a23481b659f5d66b424860bf25b40dba1ab2a2ebe61da14a39d445f81a83"
+  },
+  {
+    "path": "scripts/qr-code.mjs",
+    "sha256": "ba505526066ece1be87e983c221392786ea10d0c88ad0684bb47675224bb2f87"
   },
   {
     "path": "scripts/serve.mjs",

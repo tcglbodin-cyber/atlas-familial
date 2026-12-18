@@ -8,15 +8,20 @@
     "build:public": "node scripts/build.mjs --public",
     "release": "node scripts/package-release.mjs",
     "start": "node scripts/serve.mjs --public",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "qr": "node scripts/qr-code.mjs",
+    "check:qr": "node scripts/qr-code.mjs --check"
   },
   "dependencies": {
-    "topola": "4.1.0",
     "d3-selection": "3.0.0",
     "d3-zoom": "3.0.0",
-    "leaflet": "1.9.4"
+    "leaflet": "1.9.4",
+    "topola": "4.1.0"
   },
   "devDependencies": {
-    "esbuild": "0.27.3"
+    "esbuild": "0.27.3",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "qrcode": "1.5.4"
   }
 }

@@ -4,6 +4,16 @@ Explorateur GEDCOM pour ordinateur et smartphone : arbre interactif Topola, cart
 
 Dépôt de référence : [tcglbodin-cyber/atlas-familial](https://github.com/tcglbodin-cyber/atlas-familial). Site : [Atlas familial](https://tcglbodin-cyber.github.io/atlas-familial/).
 
+## Accès depuis un smartphone
+
+Scanner ce QR code avec l’appareil photo, ou cliquer dessus :
+
+[![QR code — ouvrir Atlas familial](assets/qr-app.png)](https://tcglbodin-cyber.github.io/atlas-familial/)
+
+Ce QR ouvre l’adresse publique de l’application. Pour consulter l’arbre familial préchargé lors d’une première visite, utiliser le **lien personnel complet transmis séparément**. Le QR public ne contient aucune clé d’accès. Un autre GEDCOM peut être ouvert sans ce lien et reste dans le navigateur du visiteur, pour la session.
+
+L’application fonctionne dans un navigateur sur PC et smartphone ; l’ajout à l’écran d’accueil est décrit ci-dessous.
+
 ## Utiliser l’application
 
 L’application est livrée avec un **arbre familial préchargé et chiffré**. Le lien personnel ouvre directement cet arbre sur PC ou smartphone, sans importer de fichier et sans laisser le PC allumé. L’adresse publique seule demande le lien personnel lors de la première visite. Après ouverture, le navigateur peut conserver l’arbre sur cet appareil.
@@ -76,6 +86,12 @@ L’option `--locations analyse.json` permet de reprendre des rapprochements gé
 ## Publier sur GitHub Pages
 
 Le workflow `.github/workflows/pages.yml` construit et publie le dossier `site/`, avec contrôle de l’absence de GEDCOM en clair et, lors des vérifications locales, de l’absence de clé. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+
+## Mettre à jour les QR codes
+
+`npm run qr` régénère le QR public ; `npm run check:qr` le décode et vérifie son adresse exacte. Ce contrôle est aussi exécuté par GitHub Actions. Aucun service externe de QR code n’est utilisé.
+
+Sur l’appareil du propriétaire, `npm run qr -- --personal` crée et vérifie le QR d’accès familial dans `.private/qr-arbre-personnel.png`, à partir du lien déjà enregistré. Ce fichier donne accès à l’arbre : le transmettre uniquement aux personnes choisies et ne jamais le publier sur GitHub.
 
 ## Sources réutilisées
 

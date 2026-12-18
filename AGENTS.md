@@ -8,6 +8,8 @@ Utiliser ce dépôt pour la suite du projet, sans en redemander l’adresse. L�
 
 Le lien personnel et la clé sont conservés dans `.private/default-access.json` et `.private/LIEN-PERSONNEL.txt`, exclus de Git. Ne pas les copier dans la documentation publique, les tests, le workflow, un outil tiers de QR code ou une requête réseau. La clé reste dans le fragment du lien personnel ; seul le navigateur l’utilise pour ouvrir le fichier chiffré.
 
+Le README doit afficher un QR code vers l’adresse publique du site, sans clé. Le QR personnel, généré localement avec `npm run qr -- --personal`, reste dans `.private/qr-arbre-personnel.png`. Ne jamais publier ce QR personnel, même si sa clé n’est pas lisible en texte dans l’image. `npm run check:qr` vérifie le contenu exact du QR public.
+
 L’application doit ouvrir l’arbre préchargé par défaut avec ce lien sur PC et smartphone, sans dépendre d’un serveur sur le PC. « Ouvrir un GEDCOM » reste disponible pour la session ; « Mon arbre » retrouve l’arbre préchargé. Les autres fichiers ne doivent pas remplacer durablement cet arbre par défaut.
 
 Les quatre repères demandés sont Bodin bleu ●, Gallais ambre ◆, Danlos corail ■, Neige violet ▲. Un rattachement peut être multiple. Les branches désignent des liens d’ascendance documentés et non un classement fondé uniquement sur le patronyme.
