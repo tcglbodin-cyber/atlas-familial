@@ -97,7 +97,7 @@
   },
   {
     "path": "src/app.js",
-    "sha256": "da03ede777bf4d20b5fffd0041cec2a248f4fbe9abcdceabc4f69271080029bd"
+    "sha256": "efe1dfb25ed797685dcea270d7b6334b2fead5d6d5e1e5721ae3ccd32de2d2cf"
   },
   {
     "path": "src/data.js",
@@ -129,7 +129,7 @@
   },
   {
     "path": "src/preloaded-tree.js",
-    "sha256": "142406a31de1b71f80bee53aacca07c7b36e186861db330aa30c14413b097019"
+    "sha256": "2a4893cda012290dfda6b817d764412095eafd16abf803430c482d03b77fe6d9"
   },
   {
     "path": "src/presentation.js",

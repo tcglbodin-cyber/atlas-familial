@@ -28,16 +28,19 @@ export async function openPreloadedTree(config) {
   }
   form.hidden=false;
   return new Promise(resolve=>{
+    const onHashChange=()=>{const key=new URLSearchParams(location.hash.slice(1)).get('cle');if(key&&!form.querySelector('button').disabled){input.value=key;form.requestSubmit();}};
+    window.addEventListener('hashchange',onHashChange);
+    const complete=result=>{window.removeEventListener('hashchange',onHashChange);resolve(finish(result));};
     form.onsubmit=async event=>{
       event.preventDefault();const button=form.querySelector('button');button.disabled=true;
-      try {const key=accessKeyFrom(input.value),payload=await unlock(key);const url=new URL(location.href);url.hash='cle='+key;history.replaceState(null,'',url);input.value='';resolve(finish({payload,temporary:false}));}
+      try {const key=accessKeyFrom(input.value),payload=await unlock(key);const url=new URL(location.href);url.hash='cle='+key;history.replaceState(null,'',url);input.value='';complete({payload,temporary:false});}
       catch(error) {status.textContent=error.message;}
       finally {button.disabled=false;}
     };
     const fileInput=document.getElementById('file-input');document.getElementById('open-file').onclick=()=>fileInput.click();
     fileInput.onchange=async()=>{
       const file=fileInput.files[0];if(!file)return;
-      try {const source=decodeGedcom(await file.arrayBuffer());if(!/^0\s+@[^@]+@\s+INDI\s*$/m.test(source))throw new Error('Ce fichier ne contient pas de personnes GEDCOM lisibles.');fileInput.value='';resolve(finish({payload:{source,filename:file.name,locations:{}},temporary:true}));}
+      try {const source=decodeGedcom(await file.arrayBuffer());if(!/^0\s+@[^@]+@\s+INDI\s*$/m.test(source))throw new Error('Ce fichier ne contient pas de personnes GEDCOM lisibles.');fileInput.value='';complete({payload:{source,filename:file.name,locations:{}},temporary:true});}
       catch(error) {status.textContent=error.message;}
     };
   });

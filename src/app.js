@@ -36,7 +36,7 @@ if(preloadedResult?.temporary)saved=null;
 const stored = bundled.preloaded ? null : await readLocalFile(storageKey);
 let filename = stored?.filename || bundled.filename;
 let originalBytes = stored?.bytes || new TextEncoder().encode(bundled.source);
-let data = loadGenealogy(stored ? decodeGedcom(stored.bytes) : bundled.source, bundled.locations, { resolvePlace, rootId: stored?.rootId || saved?.reference || bundled.rootId });
+let data = loadGenealogy(stored ? decodeGedcom(stored.bytes) : bundled.source, bundled.locations, { resolvePlace, rootId: bundled.preloaded ? bundled.rootId : stored?.rootId || saved?.reference || bundled.rootId });
 let isBundled = !stored && !preloadedResult?.temporary;
 const state = { reference: data.defaultPerson, person: data.defaultPerson, branch: 'all', from: 1500, to: 2030, slots: ['tree', 'map', 'time'], generations: '3' };
 try {
