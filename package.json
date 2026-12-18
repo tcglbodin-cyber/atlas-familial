@@ -1,0 +1,22 @@
+{
+  "name": "atlas-familial-topola",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs --public",
+    "build:public": "node scripts/build.mjs --public",
+    "release": "node scripts/package-release.mjs",
+    "start": "node scripts/serve.mjs --public",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "topola": "4.1.0",
+    "d3-selection": "3.0.0",
+    "d3-zoom": "3.0.0",
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3"
+  }
+}

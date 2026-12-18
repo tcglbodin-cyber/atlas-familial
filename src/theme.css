@@ -1,0 +1,185 @@
+:root {
+  --paper: light-dark(#ffffff, #20283e);
+  --canvas: light-dark(#f5f6fc, #11182a);
+  --ink: light-dark(#22304f, #eef2ff);
+  --muted: light-dark(#62708b, #b9c3db);
+  --line: light-dark(#dce2f1, #43516f);
+  --primary: light-dark(#5856d6, #aba5ff);
+  --primary-soft: light-dark(#eeecff, #35305c);
+  --birth: light-dark(#2876dc, #75b5ff);
+  --birth-soft: light-dark(#eaf3ff, #213e63);
+  --union: light-dark(#c17a08, #ffd178);
+  --union-soft: light-dark(#fff3d8, #554322);
+  --death: light-dark(#dc586b, #ff9aab);
+  --death-soft: light-dark(#fff0f2, #57303f);
+  --other: light-dark(#8a56c4, #c9a0ff);
+  --green: var(--primary);
+  --soft: var(--primary-soft);
+  --grey: light-dark(#a6b1cb, #74829f);
+  --selected: light-dark(#253763, #edf2ff);
+  --danger: light-dark(#b22b47, #ffb1c2);
+  --header-start: light-dark(#18284a, #10182b);
+  --header-end: light-dark(#403c86, #343064);
+  --header-ink: #f5f6ff;
+  --header-muted: #c3cee9;
+  --shadow: light-dark(#2535620b, #00000024);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+body {
+  background: radial-gradient(ellipse at 2% 25%, color-mix(in srgb, var(--birth) 7%, transparent), transparent 60%), radial-gradient(ellipse at 98% 75%, color-mix(in srgb, var(--death) 6%, transparent), transparent 55%), var(--canvas);
+}
+.app-header {
+  padding: 22px 30px;
+  color: var(--header-ink);
+  background: linear-gradient(110deg, var(--header-start), var(--header-end));
+  border: none;
+}
+.brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.brand-symbol { flex: 0 0 58px; width: 58px; height: 58px; padding: 8px; border-radius: 17px; background: #ffffff10; border: 1px solid #ffffff24; }
+.brand-symbol svg { width: 100%; height: 100%; }
+.brand-symbol path { fill: none; stroke: #c5d0ef; stroke-width: 2; }
+.brand-symbol circle { stroke: none; }
+.brand-symbol circle:nth-child(2) { fill: #77b4ff; }
+.brand-symbol circle:nth-child(3) { fill: #ffc973; }
+.brand-symbol circle:nth-child(4) { fill: #fc8f9e; }
+.brand-symbol circle:nth-child(5) { fill: #b7a0ff; }
+.app-header .eyebrow { color: var(--header-muted); font-size: 10px; letter-spacing: 1.8px; }
+.app-header h1 { font-size: 28px; letter-spacing: -.8px; }
+.app-header .muted { color: var(--header-muted); }
+.app-header button { color: var(--header-ink); background: #ffffff0d; border-color: #ffffff35; border-radius: 9px; font-size: 12px; min-height: 38px; }
+.app-header button:hover { background: #ffffff24; }
+main { padding-top: 20px; }
+button { transition: background .15s, border-color .15s, box-shadow .15s; }
+button:hover { border-color: color-mix(in srgb, var(--primary) 55%, var(--line)); }
+button.primary { color: light-dark(#ffffff, #15152c); background: var(--primary); box-shadow: 0 3px 9px color-mix(in srgb, var(--primary) 20%, transparent); }
+.toolbar { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 4px 18px var(--shadow); }
+.toolbar > label, .field-label { font-weight: 600; }
+input, select { background: var(--canvas); border-radius: 8px; min-height: 38px; }
+.period-controls button { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.context-bar { padding: 13px 3px; gap: 7px 16px; }
+#branch-description { display: inline-flex; align-items: center; gap: 7px; color: var(--primary); }
+#branch-description::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.context-bar #reset { border-color: transparent; background: transparent; color: var(--primary); }
+.context-bar #reset:hover { background: var(--primary-soft); }
+.panels { gap: 14px; }
+.panel { border-radius: 14px; border-color: var(--line); box-shadow: 0 6px 22px var(--shadow); }
+.panel-header { padding: 10px 12px; background: linear-gradient(95deg, color-mix(in srgb, var(--panel-color) 7%, var(--paper)), var(--paper)); }
+.panel-header h2 { display: flex; align-items: center; gap: 9px; font-size: 15px; letter-spacing: -.2px; }
+.panel-header h2::before { content: ''; display: inline-block; flex-shrink: 0; width: 8px; height: 19px; border-radius: 4px; background: var(--panel-color); }
+.panel-header .promote { color: var(--panel-color); border-color: color-mix(in srgb, var(--panel-color) 28%, var(--line)); border-radius: 7px; background: color-mix(in srgb, var(--panel-color) 5%, var(--paper)); }
+#tree-panel { --panel-color: var(--other); }
+#map-panel { --panel-color: var(--birth); }
+#time-panel { --panel-color: var(--death); }
+.panel-footer { font-size: 10.5px; background: color-mix(in srgb, var(--canvas) 40%, var(--paper)); }
+.tree-body { background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--primary) 15%, transparent) .8px, transparent .8px); background-size: 24px 24px; }
+.family-legend, .time-key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; padding: 6px 11px; font-size: 10.5px; color: var(--muted); }
+.family-legend { border-top: 1px solid var(--line); }
+.family-legend span, .time-key span { display: inline-flex; align-items: center; gap: 5px; }
+.family-legend span::before, .time-key span::before { content: ''; width: 7px; height: 7px; border-radius: 3px; background: var(--key-color); }
+.family-legend span::before { content: attr(data-symbol); width: auto; height: auto; border-radius: 0; background: none; color: var(--key-color); font-size: 13px; }
+#person-scope { font-size: 10px; font-weight: 400; color: var(--muted); }
+.event-birth { --key-color: var(--birth); }
+.event-union { --key-color: var(--union); }
+.event-other { --key-color: var(--other); }
+.event-death { --key-color: var(--death); }
+.birth-banner { display: flex; align-items: center; gap: 9px; padding: 8px 11px; background: var(--birth-soft); border-bottom: 1px solid color-mix(in srgb, var(--birth) 16%, var(--line)); color: var(--birth); min-width: 0; }
+.birth-pin { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--birth) 13%, transparent); flex-shrink: 0; }
+.birth-banner > div { min-width: 0; flex: 1; }
+.birth-caption { display: block; font-size: 10px; line-height: 1.25; }
+#birth-place { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; display: block; }
+.birth-period { font-size: 10px; max-width: 110px; line-height: 1.3; text-align: right; }
+.birth-banner.unlocated { background: var(--canvas); color: var(--muted); }
+.birth-key { color: var(--birth); }
+#map { background: color-mix(in srgb, var(--birth) 3%, var(--canvas)); }
+.leaflet-tooltip.birth-label { color: var(--birth); border: 1px solid color-mix(in srgb, var(--birth) 40%, var(--line)); border-radius: 8px; font-weight: 600; box-shadow: 0 3px 12px var(--shadow); padding: 5px 9px; }
+.map-shortcuts button:hover { color: var(--birth); background: var(--birth-soft); border-color: var(--birth); }
+.time-shortcuts { padding-bottom: 1px; }
+.time-shortcuts button[aria-pressed='true'] { background: var(--death-soft); border-color: var(--death); color: var(--death); }
+.time-key { padding-top: 5px; padding-bottom: 2px; }
+.time-explanation { font-size: 11px; padding: 4px 12px 0; color: var(--muted); }
+.time-body { min-height: 95px; }
+#timeline .time-bar { cursor: pointer; }
+#timeline .time-bar.selected { stroke: var(--selected); stroke-width: 2; }
+#timeline .bar-count { font-size: 11px; font-weight: 600; fill: var(--ink); }
+#timeline .axis-label { font-size: 10px; }
+#timeline .tick-line { stroke-dasharray: 2 4; }
+#timeline .empty-label { font-size: 12px; }
+.time-exceptions { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 10px; }
+.time-exceptions button { min-height: 25px; padding: 2px 6px; margin-bottom: 6px; font-size: 10px; border-color: color-mix(in srgb, var(--union) 25%, var(--line)); background: var(--union-soft); color: var(--ink); }
+.person-landmarks { border-top: 1px solid var(--line); padding: 9px 12px; background: var(--canvas); }
+.landmark-name { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.landmark-items { display: flex; flex-wrap: wrap; gap: 7px; }
+.landmark { border-left: 3px solid var(--event-color); padding: 6px 9px; border-radius: 6px; background: var(--paper); text-align: left; min-width: 0; flex: 1 1 140px; }
+.landmark strong { display: block; font-size: 11px; color: var(--event-color); }
+.landmark span { font-size: 11px; display: block; overflow-wrap: anywhere; }
+.landmark small { display: block; color: var(--muted); font-size: 10px; }
+.panel:not(.is-primary) .person-landmarks { display: none; }
+.selection { border-radius: 14px; padding: 17px 20px; box-shadow: 0 6px 22px var(--shadow); border-left: 4px solid var(--primary); }
+.selection .eyebrow { color: var(--primary); }
+.selection h2 { letter-spacing: -.4px; font-size: 21px; }
+.relatives button { border-radius: 15px; background: var(--canvas); }
+.relatives button:hover { background: var(--primary-soft); }
+dialog { box-shadow: 0 20px 70px #10162b50; border-radius: 18px; }
+dialog::backdrop { background: #10152e9e; backdrop-filter: blur(4px); }
+.dialog-header h2 { color: var(--primary); }
+#message { border-color: var(--primary); border-radius: 0 9px 9px 0; }
+@media(max-width:1000px) { .app-header { padding: 18px; } .toolbar { padding: 13px; } }
+@media(max-width:760px) {
+  .panels { grid-template-rows: minmax(620px, auto)!important; grid-auto-rows: 340px; }
+  .brand { gap: 11px; } .brand-symbol { flex-basis: 48px; width: 48px; height: 48px; border-radius: 14px; }
+  .app-header h1 { font-size: 24px; } .app-header .eyebrow { font-size: 8px; letter-spacing: 1.1px; }
+  .app-header #file-info { max-width: 290px; overflow-wrap: anywhere; }
+  .toolbar { border-radius: 11px; } .panel-header { padding: 8px 10px; }
+  .panel.is-primary { min-height: 620px; }
+  .panel.is-primary .landmark { flex-basis: 120px; }
+  .birth-period { max-width: 85px; }
+}
+@media(prefers-reduced-motion:reduce) { button { transition: none; } }
+.version-badge { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--header-ink); padding: 3px 7px; background: #ffffff19; border: 1px solid #ffffff2c; border-radius: 6px; margin-left: 5px; }
+.map-modes { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--canvas); }
+.map-modes button { font-size: 11px; min-height: 28px; padding: 3px 8px; border-color: transparent; background: transparent; }
+.map-modes button[aria-pressed='true'] { background: var(--birth-soft); color: var(--birth); border-color: color-mix(in srgb,var(--birth) 30%,var(--line)); font-weight: 600; }
+.map-modes #map-places { margin-left: auto; }
+.leaflet-tooltip.city-label { font-size: 11px; font-weight: 550; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 0 2px 6px var(--shadow); white-space: normal; max-width: 195px; }
+.leaflet-tooltip.arrival-label { font-size: 11px; padding: 5px 8px; color: var(--primary); border-color: var(--primary); background: var(--paper); border-radius: 7px; }
+.ancestry-player { position: relative; border: 1px solid var(--line); border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 13px; background: var(--paper); margin-bottom: 14px; box-shadow: 0 5px 18px var(--shadow); scroll-margin-top: 8px; }
+.ancestry-heading { display: flex; gap: 8px 18px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.ancestry-heading > div { display: flex; gap: 8px 15px; flex-wrap: wrap; align-items: baseline; }
+#ancestry-subject { font-size: 15px; }
+#ancestry-range, #ancestry-progress { font-size: 11px; color: var(--muted); }
+.ancestry-controls { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin-top: 9px; }
+.ancestry-controls button { font-size: 12px; min-height: 34px; }
+.ancestry-controls label { display: flex; gap: 5px; align-items: center; font-size: 11px; color: var(--muted); }
+#ancestry-year { width: 88px; font-size: 23px; font-weight: 650; color: var(--primary); background: var(--primary-soft); min-height: 41px; padding: 2px 6px; }
+#ancestry-slider { flex: 1 1 170px; min-width: 120px; width: auto; padding: 0; accent-color: var(--primary); border: none; background: transparent; }
+#ancestry-speed { width: 70px; min-height: 34px; font-size: 12px; padding: 3px 6px; }
+.ancestry-bottom { display: flex; justify-content: space-between; gap: 7px 12px; align-items: center; flex-wrap: wrap; margin-top: 9px; }
+.ancestry-origins { display: flex; gap: 6px 13px; flex-wrap: wrap; }
+.origin-item { display: inline-flex; gap: 5px; align-items: center; font-size: 11px; }
+.origin-item::before { content: attr(data-symbol); color: var(--origin-color); font-size: 12px; }
+.ancestry-token { background: none; border: 0; }
+.ancestry-palette { display:flex; gap:5px 15px; flex-wrap:wrap; align-items:center; margin-top:9px; font-size:11px; color:var(--muted); }
+.ancestry-palette label { display:flex; gap:7px; align-items:center; flex-wrap:wrap; }
+.ancestry-palette select { width:auto; min-height:30px; padding:3px 6px; font-size:11px; }
+#ancestry-color-caption { flex:1 1 270px; font-size:10px; }
+.origin-item strong { min-width: 16px; font-variant-numeric: tabular-nums; color: var(--ink); }
+#ancestry-missing { min-height: 27px; padding: 2px 6px; font-size: 10px; background: var(--union-soft); }
+.ancestry-note { color: var(--muted); font-size: 10.5px; margin-top: 8px; max-width: 1100px; }
+.ancestry-help { margin-top: 8px; color: var(--muted); font-size: 10.5px; }
+.ancestry-help summary { cursor: pointer; }
+#ancestry-unavailable { font-size: 12px; color: var(--danger); margin-top: 7px; }
+.animation-future { opacity: .3!important; }
+#timeline .ancestry-cursor line { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 4 3; }
+#timeline .ancestry-cursor text { fill: var(--primary); font-weight: 650; }
+.reference-actions { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+#set-reference { font-size: 11px; }
+@media(max-width:760px) {
+  .ancestry-player { padding: 11px; }
+  .ancestry-controls button { font-size: 11px; padding: 5px 7px; }
+  #ancestry-slider { order: 6; flex-basis: 100%; }
+  #ancestry-year { font-size: 21px; width: 83px; }
+  .reference-actions { justify-content: flex-start; }
+  .app-header .brand { max-width: 100%; }
+  .app-header h1 { font-size: 22px; }
+  .version-badge { font-size: 10px; }
+}

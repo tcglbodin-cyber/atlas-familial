@@ -1,0 +1,9 @@
+node_modules/
+dist/
+site/
+release/
+.private/
+test/genealogy.test.mjs
+*.zip
+*.ged
+*.gedcom

@@ -1,0 +1,13 @@
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+const root = new URL('../', import.meta.url), work = new URL('../../work/', import.meta.url);
+const communes = JSON.parse(await readFile(new URL('communes-france.json', work), 'utf8')).map(c=>({ nom:c.nom, code:c.code, dept:c.codeDepartement, postal:c.codesPostaux, lon:c.centre.coordinates[0], lat:c.centre.coordinates[1] }));
+const contours = JSON.parse(await readFile(new URL('communes-contours-france-2018.geojson', work), 'utf8'));
+const france = JSON.parse(await readFile(new URL('france-mainland.json', work), 'utf8'));
+const departments = JSON.parse(await readFile(new URL('departements-contours.geojson', work), 'utf8'));
+const payload = { communes, birthContours: contours, france, departments: departments.features };
+const bytes = gzipSync(JSON.stringify(payload), { level: 9 });
+await mkdir(new URL('assets/', root), {recursive:true});
+await writeFile(new URL('assets/geography.json.gz', root), bytes);
+await writeFile(new URL('assets/NOTICE.md', root), '# Références géographiques publiques\n\nCe fichier ne contient aucune donnée GEDCOM.\n\n- Communes : geo.api.gouv.fr, noms, codes INSEE, centres et codes postaux.\n- Contours communaux et départementaux : IGN/Admin Express et INSEE 2018, via https://github.com/gregoiredavid/france-geojson, Licence ouverte Etalab.\n- France : Natural Earth 2017, domaine public.\n\nLe fichier national complet est comprimé en gzip. Les rapprochements de lieux sont calculés dans le navigateur, sans envoyer les libellés du GEDCOM à une API.\n');
+console.log(`${communes.length} communes publiques ; ${contours.features.length} contours ; ${Math.round(bytes.length/1024/1024*100)/100} Mo gzip.`);

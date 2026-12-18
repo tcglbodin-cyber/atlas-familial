@@ -1,0 +1,142 @@
+[
+  {
+    "path": ".github/workflows/pages.yml",
+    "sha256": "c14d6c251907e28333923d82349a10e1aa91d076c938e13405c7f8f3ab2998d4"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "14cba8a861c9a839dd2d5ceae1ec6ab3a091c78e6df7d8c7b10e784301b0b8c6"
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "c2fc6c54b638a08b8a81128ecf25092862dc6e7a822b893299a5315a9ad469b3"
+  },
+  {
+    "path": "assets/geography.json.gz",
+    "sha256": "ac36417fec048ead70e8db89e6d5bb7d3a4a74099f428ffaba4d740f587f70fc"
+  },
+  {
+    "path": "assets/icon-192.png",
+    "sha256": "285ab7f77a2a36d6154c052cc3ac0ab764f3d54cfac61e8f5db79c893df06ba0"
+  },
+  {
+    "path": "assets/icon-512.png",
+    "sha256": "0eb3224d148d9a7c390db992c9d7821d417670ef15c0543cc70016334a6aa9d0"
+  },
+  {
+    "path": "assets/NOTICE.md",
+    "sha256": "2e638c9894360bff1695aad9f171c3274ed099c1e92f160a8d8bb8e9ffb63a15"
+  },
+  {
+    "path": "DEPLOIEMENT.md",
+    "sha256": "9bbc32f4eaa2c43cef96fb1965d152be9687dd0722ede75304ae0d6eb1cef313"
+  },
+  {
+    "path": "EVOLUTIONS.md",
+    "sha256": "150be8ddbabd84bbfe7cd77a13726b40421e195dca2f03363341a2d99a8c15e9"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "9d41a0a683e5bbc47b0707ef6f121b4e5f220f2579eee0db2d87ab8a9a12acba"
+  },
+  {
+    "path": "package.json",
+    "sha256": "99758718c53936011210425099ed7af3d0dd7445913b5c5f381c6c1a6a5e50d8"
+  },
+  {
+    "path": "README.md",
+    "sha256": "f08937332e41a486f08099a94c92652cb2995200c581244c42a143ef4037fc6e"
+  },
+  {
+    "path": "scripts/audit-public.mjs",
+    "sha256": "cfaddf33c6a3bb50d2bf962498d2259343a13303090ed30f99ef54e0097218c3"
+  },
+  {
+    "path": "scripts/build.mjs",
+    "sha256": "dbdce67a0bde2625c72948ae358cc109b9f04394b983fbdcd4772b8d644413d1"
+  },
+  {
+    "path": "scripts/fetch-contours.py",
+    "sha256": "4783e9d9e2d383baaf6760f45b7d5d61880696f4268f6e18528ee6c032963882"
+  },
+  {
+    "path": "scripts/generate-icons.py",
+    "sha256": "e51d9ac9bb3993187bfa627eb4e35181a82a7fe7b79d5863b35440e973238c66"
+  },
+  {
+    "path": "scripts/package-release.mjs",
+    "sha256": "2ef1bcdbdfd7962e551eaa6facd71a0019ffa054f53bf9c89b49e1f72417be5e"
+  },
+  {
+    "path": "scripts/prepare-public-geography.mjs",
+    "sha256": "52ab1efc62532447120a8826a55bd7bedcd0d543db0834713bc17b2a2f3f4ccb"
+  },
+  {
+    "path": "scripts/serve.mjs",
+    "sha256": "484c2d2cdc37f4f8610fb56a56430ec6d5066df5e481afe0c24bfca1691b71f3"
+  },
+  {
+    "path": "src/ancestry-player.js",
+    "sha256": "7d3403914a951a4f565bf9b37bada1d7899dab47832c3e9ca7e63dbfcd6454c1"
+  },
+  {
+    "path": "src/ancestry.js",
+    "sha256": "876330bfdf9e21071d9ae5b94af425d2c9d32c14d2eb4192ef3a939fe5f7d71d"
+  },
+  {
+    "path": "src/app.js",
+    "sha256": "ff4c454b4c95f7cc938172fccd37f0d5fc736a240abed7bdec59b2dc7eb6e903"
+  },
+  {
+    "path": "src/data.js",
+    "sha256": "5a1207d9fb9eb94f822c6d092c1290697730b8f6efd4b5a9c0f3398a192f2eeb"
+  },
+  {
+    "path": "src/demo.js",
+    "sha256": "bfda136423891b4ed08fbad5bb1a140ab51bc05734132b1ef26b688903682f6c"
+  },
+  {
+    "path": "src/families.js",
+    "sha256": "761edd8c342d6b3cacdce7de2e1e22b37e6afdcdb2f1305a582e5630980e7dbc"
+  },
+  {
+    "path": "src/geography.js",
+    "sha256": "b47ebe5dddc150014e5d186bb8e3037cd172635980773b23a6d53c984aafc4ea"
+  },
+  {
+    "path": "src/index.html",
+    "sha256": "68d2262c99b6b58c0dc353ba18e8fb2b28a39a71951caad1430a6c146ffb5722"
+  },
+  {
+    "path": "src/local-file.js",
+    "sha256": "ba44e3a57684dc153e21c7346c2d253d59c1db92fd6f7431a0a48ed39b55361f"
+  },
+  {
+    "path": "src/map-labels.js",
+    "sha256": "20936f3f13504c5211a0ca991e40226116c6693728e1979e3dbc8e9fecb4bddc"
+  },
+  {
+    "path": "src/presentation.js",
+    "sha256": "bc1c5f9bd339a3515c750390045d8df9728b1f49c9124c2e9bfb531cbf7405bb"
+  },
+  {
+    "path": "src/styles.css",
+    "sha256": "a98ffde3fe08533f2b7f9bca4baf6547c167f0cd928be042232c670ba15e1f82"
+  },
+  {
+    "path": "src/sw.js",
+    "sha256": "8cb2f24d49347b406b5db5c788a621c3b7c6e19d4d4ec97ac510dc0be53438ad"
+  },
+  {
+    "path": "src/theme.css",
+    "sha256": "e477184212b3f3c36ef96668f6612c086fff4ad765e96c6f8914914aad8728a9"
+  },
+  {
+    "path": "test/ancestry.test.mjs",
+    "sha256": "ee513a37fc2206592e93ff0dd7449ddfa0cae1d8ad41832f7d2eb5378530f607"
+  },
+  {
+    "path": "THIRD-PARTY-NOTICES.txt",
+    "sha256": "2cd88448a085864498156890d6535c78c0497ce7391e808568ae19658b6d407c"
+  }
+]
